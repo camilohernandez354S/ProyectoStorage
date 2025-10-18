@@ -9,24 +9,26 @@
 <body>
     <h1>Mi Lista de Tareas</h1>
     
-    <!-- Campo para agregar nuevas tareas -->
-    <div>
-        <input type="text" id="entradaTarea" placeholder="Escribe una nueva tarea...">
-        <button id="botonAgregar">Agregar Tarea</button>
+    <div class="contenedor-principal">
+        <!-- Campo para agregar nuevas tareas -->
+        <div class="contenedor-entrada">
+            <input type="text" id="entradaTarea" placeholder="Escribe una nueva tarea...">
+            <button id="botonAgregar">Agregar Tarea</button>
+        </div>
+        
+        <!-- Selector de filtro -->
+        <div class="contenedor-filtro">
+            <label for="selectorFiltro">Filtrar tareas:</label>
+            <select id="selectorFiltro">
+                <option value="todas">Todas</option>
+                <option value="completadas">Completadas</option>
+                <option value="pendientes">Pendientes</option>
+            </select>
+        </div>
+        
+        <!-- Lista donde se muestran las tareas -->
+        <ul id="listaTareas"></ul>
     </div>
-    
-    <!-- Selector de filtro -->
-    <div class="contenedor-filtro">
-        <label for="selectorFiltro">Filtrar tareas:</label>
-        <select id="selectorFiltro">
-            <option value="todas">Todas</option>
-            <option value="completadas">Completadas</option>
-            <option value="pendientes">Pendientes</option>
-        </select>
-    </div>
-    
-    <!-- Lista donde se muestran las tareas -->
-    <ul id="listaTareas"></ul>
 
     <script src="script.js"></script>
 </body>

@@ -45,12 +45,22 @@ function mostrarTareas() {
     tareasAMostrar.forEach((tarea, indice) => {
         const elementoLista = document.createElement("li");
         
+        // Agregar clase si está completada
+        if (tarea.completada) {
+            elementoLista.classList.add("tarea-completada-item");
+        }
+        
         // Crear el texto de la tarea
         const textoElemento = document.createElement("span");
         textoElemento.textContent = tarea.texto;
+        textoElemento.classList.add("tarea-texto");
         if (tarea.completada) {
             textoElemento.classList.add("tarea-completada");
         }
+        
+        // Crear contenedor de botones
+        const contenedorBotones = document.createElement("div");
+        contenedorBotones.classList.add("contenedor-botones");
         
         // Crear botón para cambiar estado
         const botonCompletar = document.createElement("button");
@@ -64,10 +74,13 @@ function mostrarTareas() {
         botonEliminar.classList.add("boton-eliminar");
         botonEliminar.onclick = () => eliminarTarea(indice);
         
+        // Agregar botones al contenedor
+        contenedorBotones.appendChild(botonCompletar);
+        contenedorBotones.appendChild(botonEliminar);
+        
         // Agregar elementos al li
         elementoLista.appendChild(textoElemento);
-        elementoLista.appendChild(botonCompletar);
-        elementoLista.appendChild(botonEliminar);
+        elementoLista.appendChild(contenedorBotones);
         
         // Agregar el li a la lista
         listaHTML.appendChild(elementoLista);
@@ -115,9 +128,21 @@ function cambiarEstadoTarea(indice) {
 // Esta función elimina una tarea de la lista
 function eliminarTarea(indice) {
     if (confirm("¿Estás seguro de que quieres eliminar esta tarea?")) {
-        listaDeTareas.splice(indice, 1);
-        guardarTareas();
-        mostrarTareas();
+        // Encontrar el elemento li correspondiente
+        const elementosLi = listaHTML.querySelectorAll("li");
+        const elementoAEliminar = elementosLi[indice];
+        
+        if (elementoAEliminar) {
+            // Agregar clase de animación
+            elementoAEliminar.classList.add("eliminando");
+            
+            // Esperar a que termine la animación antes de eliminar
+            setTimeout(() => {
+                listaDeTareas.splice(indice, 1);
+                guardarTareas();
+                mostrarTareas();
+            }, 300); // 300ms coincide con la duración de la animación CSS
+        }
     }
 }
 

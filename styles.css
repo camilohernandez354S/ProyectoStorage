@@ -1,64 +1,263 @@
-/* Estilos para la aplicación Mi Lista de Tareas */
+/* Estilos modernos para la aplicación Mi Lista de Tareas */
+
+* {
+    box-sizing: border-box;
+}
 
 body { 
-    font-family: Arial, sans-serif; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
     padding: 20px; 
-    max-width: 600px; 
-    margin: 0 auto; 
+    max-width: 700px; 
+    margin: 0 auto;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+h1 {
+    text-align: center;
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    font-weight: 300;
+}
+
+.contenedor-principal {
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    backdrop-filter: blur(10px);
+}
+
+.contenedor-entrada {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    align-items: center;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 15px 20px;
+    border: 2px solid #e1e5e9;
+    border-radius: 50px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    transform: translateY(-2px);
+}
+
+#botonAgregar {
+    padding: 15px 25px;
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+#botonAgregar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+#botonAgregar:active {
+    transform: translateY(-1px);
+}
+
+.contenedor-filtro {
+    margin: 25px 0;
+    text-align: center;
+}
+
+.contenedor-filtro label {
+    font-weight: 600;
+    color: #555;
+    margin-right: 10px;
+}
+
+select {
+    padding: 12px 20px;
+    border: 2px solid #e1e5e9;
+    border-radius: 25px;
+    font-size: 16px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 150px;
+}
+
+select:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 
 ul { 
     list-style: none; 
-    padding: 0; 
+    padding: 0;
+    margin-top: 20px;
 }
 
 li { 
-    padding: 6px; 
-    margin: 4px 0; 
-    background: #f1f1f1; 
-    border-radius: 4px; 
+    padding: 20px;
+    margin: 15px 0;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 15px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
 }
 
-button { 
-    margin-left: 5px; 
-    padding: 4px 8px;
-    border: none;
-    border-radius: 3px;
-    cursor: pointer;
+li:hover {
+    transform: translateX(5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    border-left-color: #667eea;
 }
 
-.boton-completar {
-    background-color: #4CAF50;
-    color: white;
+li.tarea-completada-item {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    border-left-color: #28a745;
 }
 
-.boton-eliminar {
-    background-color: #f44336;
-    color: white;
+li.tarea-completada-item:hover {
+    border-left-color: #20c997;
+}
+
+.tarea-texto {
+    flex: 1;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
 }
 
 .tarea-completada {
     text-decoration: line-through;
-    opacity: 0.6;
+    opacity: 0.7;
+    color: #6c757d;
 }
 
-input[type="text"] {
-    padding: 8px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    width: 300px;
+.contenedor-botones {
+    display: flex;
+    gap: 10px;
 }
 
-select {
-    padding: 8px;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    margin-left: 10px;
+button { 
+    padding: 10px 16px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
-.contenedor-filtro {
-    margin: 20px 0;
+.boton-completar {
+    background: linear-gradient(45deg, #28a745, #20c997);
+    color: white;
+    box-shadow: 0 3px 10px rgba(40, 167, 69, 0.3);
+}
+
+.boton-completar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+}
+
+.boton-eliminar {
+    background: linear-gradient(45deg, #dc3545, #e74c3c);
+    color: white;
+    box-shadow: 0 3px 10px rgba(220, 53, 69, 0.3);
+}
+
+.boton-eliminar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+}
+
+/* Animaciones para las tareas */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+}
+
+li {
+    animation: slideIn 0.5s ease-out;
+}
+
+li.eliminando {
+    animation: fadeOut 0.3s ease-out forwards;
+}
+
+/* Efectos adicionales */
+.contenedor-principal {
+    animation: slideIn 0.8s ease-out;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .contenedor-principal {
+        padding: 20px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .contenedor-entrada {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    input[type="text"] {
+        width: 100%;
+    }
+    
+    li {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .contenedor-botones {
+        justify-content: center;
+    }
 }
